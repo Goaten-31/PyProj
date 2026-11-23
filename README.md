@@ -2,7 +2,7 @@
 A dashboard for visualizing student grades data from csv files
 
 ## Scope
-Creating an interactive and exploarotary dashboard to understand the given data better
+Creating an interactive and exploratory dashboard to understand the given data better
 ## How to run:
 *Note that you will need the following installed on your machine:*
    - git
