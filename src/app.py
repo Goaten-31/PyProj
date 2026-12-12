@@ -9,6 +9,8 @@ st.header("A dashboard parsing and visualizing the student data stored in a csv 
 st.divider()
 st.subheader("A base dataset exists to showcase how this dashboard would work, you can upload your own dataset.")
 
+# Checking if a dataset has been uploaded yet
+
 uploaded_dataset = st.file_uploader(label="Upload a csv file up to 10 MBs in size and with a similar structure as shown below.",
                 type="csv", max_upload_size=10)
 
@@ -19,6 +21,8 @@ else:
 
 df.rename(columns={"first_name": "First Name", "last_name": "Last Name", "python": "Python",
                    "math": "Math", "english": "English"}, inplace=True)
+
+# User control over the dataset
 
 subject = st.radio(label="**Choose a subject**", options=("Python", "Math", "English"))
 
@@ -37,6 +41,8 @@ else:
     st.dataframe(df_one_subject[df_one_subject[subject] >= value], hide_index=True)
 
 st.divider()
+
+# readying the plotting dataframe
 
 df_averages = df.copy()
 
@@ -61,6 +67,8 @@ ax.grid(which="major", color="gray", linestyle="-", linewidth=0.5, axis="y", alp
 st.pyplot(fig)
 
 st.divider()
+
+# finding, then showing, the student with the highest average
 
 try:
     df_only_nums = df.drop(columns=["First Name", "Last Name"])
