@@ -2,7 +2,13 @@ import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 
-base_dataset = "../data/pyproj_data.csv"
+from pathlib import Path
+
+# Path Definitions
+
+base_dataset = str(Path.cwd().parent) + '\\data\\pyproj_data.csv'
+base_dataset_2 = str(Path.cwd().parent) + '\\PyProj\\data\\pyproj_data.csv'
+
 
 st.title("Student Grade Dashboard")
 st.header("A dashboard parsing and visualizing the student data stored in a csv file.")
@@ -15,7 +21,10 @@ uploaded_dataset = st.file_uploader(label="Upload a csv file up to 10 MBs in siz
                 type="csv", max_upload_size=10)
 
 if not uploaded_dataset:
-    df = pd.read_csv(base_dataset)
+    try:
+        df = pd.read_csv(base_dataset)
+    except FileNotFoundError:
+        df = pd.read_csv(base_dataset_2)
 else:
     df = pd.read_csv(uploaded_dataset)
 
@@ -48,7 +57,8 @@ df_averages = df.copy()
 
 try:
     df_average_subject = pd.DataFrame({"Subject": ["Math", "Python", "English"],
-                                   "Average Grade": [round(df_averages["Math"].dropna().mean(), 2), round(df_averages["Python"].dropna().mean(), 2), round(df_averages["English"].dropna().mean(), 2)]})
+                                   "Average Grade": [round(df_averages["Math"].dropna().mean(), 2), round(df_averages["Python"].dropna().mean(), 2),
+                                                     round(df_averages["English"].dropna().mean(), 2)]})
     st.dataframe(df_average_subject, hide_index=True)
     st.markdown("*Note that 'None' rows have been dropped where appropriate.*")
 
